@@ -1,26 +1,134 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Smart Queue Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Queue Management System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<h1>Smart Queue Management System</h1>
+    <header>
+        <h1>Smart Queue Management System</h1>
+        <p>Book your token online and save your waiting time.</p>
+    </header>
 
-<input type="text" id="name" placeholder="Enter Name">
+    <main>
 
-<button onclick="bookToken()">
-    Book Token
-</button>
+        <!-- Token Booking -->
 
-<h2 id="result"></h2>
+        <section class="card">
 
-<h3>Queue Status</h3>
+            <h2>Book Your Token</h2>
 
-<ul id="queueList"></ul>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter Your Name"
+            >
 
-<script src="script.js"></script>
+            <button onclick="bookToken()">
+                Book Token
+            </button>
+
+            <div id="result"></div>
+
+        </section>
+
+        <!-- Queue Status -->
+
+        <section class="card">
+
+            <h2>Queue Status</h2>
+
+            <button onclick="loadQueue()">
+                Refresh Queue
+            </button>
+
+            <ul id="queueList"></ul>
+
+        </section>
+
+        <!-- Check Token -->
+
+        <section class="card">
+
+            <h2>Check Your Token</h2>
+
+            <input
+                type="number"
+                id="checkToken"
+                placeholder="Enter Token Number"
+            >
+
+            <button onclick="checkStatus()">
+                Check Status
+            </button>
+
+            <p id="statusResult"></p>
+
+        </section>
+
+        <!-- Admin Login -->
+
+        <section class="card">
+
+            <h2>Admin Login</h2>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Admin Email"
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Admin Password"
+            >
+
+            <button onclick="adminLogin()">
+                Login
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </section>
+
+        <!-- Admin Dashboard -->
+
+        <section class="card" id="adminPanel" hidden>
+
+            <h2>Admin Dashboard</h2>
+
+            <button onclick="loadAdminQueue()">
+                Refresh Queue
+            </button>
+
+            <button onclick="callNextToken()">
+                Call Next Token
+            </button>
+
+            <button onclick="logout()">
+                Logout
+            </button>
+
+            <ul id="adminQueue"></ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Developed by Mahammad Vaseem Aabid</p>
+    </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
